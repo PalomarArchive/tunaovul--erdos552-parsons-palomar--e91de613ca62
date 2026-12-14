@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Parsons' theorems on the Ramsey numbers R(C4, K_{1,n}) (Erdős Problem 552)"
+  description: >-
+    Write f(n) = R(C4, K_{1,n}) for the least N such that every graph on N
+    vertices contains a 4-cycle or has a vertex with n non-neighbours (a star
+    K_{1,n} in its complement). Erdős Problem 552, due to Burr, Erdős,
+    Faudree, Rousseau and Schelp, asks to determine f(n), and in particular
+    whether for every c > 0 there are infinitely many n with
+    f(n) ≤ n + √n - c; both questions are open. This formalization proves two
+    theorems of T. D. Parsons (1975): f(n) ≤ n + ⌈√n⌉ + 1 for every n ≥ 2
+    (Theorem 1, first clause, which Parsons states in the equivalent form
+    n + √(n - 1) + 2), and f(q²) = q² + q + 1 for every prime power q
+    (Theorem 2, joint with S. L. Lawrence). For the upper bound, a graph on
+    n + s + 1 vertices (s = ⌈√n⌉) with no 4-cycle and no K_{1,n} in its
+    complement has minimum degree at least s + 1; double counting paths of
+    length two forces it to be (s + 1)-regular with exactly one common
+    neighbour for every pair of distinct vertices, and the regular case of
+    the friendship theorem (an excerpt of Mathlib's Archive) rules this out,
+    since s + 1 ≥ 3. For the lower bound, the polarity graph of the
+    projective plane over the field with q elements for the form
+    x0y2 + x1y1 + x2y0, with its absolute point (0:0:1) removed, has q² + q
+    vertices, no 4-cycle and minimum degree at least q, so f(q²) > q² + q.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D10", "05B25"]
+
+sources:
+  - title: "Ramsey graphs and block designs. I"
+    authors:
+      - "T. D. Parsons"
+    id: "doi:10.1090/S0002-9947-1975-0396317-X"
+    type: paper
+    location: "Transactions of the American Mathematical Society 209 (1975), 33-44"
+    relationship: formalizes
+    note: >-
+      Formalizes the first clause of Theorem 1, f(n) ≤ n + √(n - 1) + 2 for
+      n ≥ 2, stated in the equivalent integer form n + ⌈√n⌉ + 1, and
+      Theorem 2, which the paper states as joint work with S. L. Lawrence:
+      f(q²) = q² + q + 1 for prime powers q. The rest of Theorem 1 (the bound
+      and the exact value at n = q² + 1) is not formalized. The proof differs
+      from the paper's: the upper bound uses only the regular case of the
+      friendship theorem, and the lower bound uses a polarity graph with one
+      absolute point removed, written in affine coordinates.
+    author_endorsement: not-contacted
+  - title: "Some complete bipartite graph-tree Ramsey numbers"
+    authors:
+      - "S. A. Burr"
+      - "P. Erdős"
+      - "R. J. Faudree"
+      - "C. C. Rousseau"
+      - "R. H. Schelp"
+    type: paper
+    location: "Annals of Discrete Mathematics 41 (1989), 79-89"
+    relationship: background
+    note: "The source of the questions of Erdős Problem 552."
+    author_endorsement: not-contacted
+  - title: "On a problem of graph theory"
+    authors:
+      - "P. Erdős"
+      - "A. Rényi"
+      - "V. T. Sós"
+    type: paper
+    location: "Studia Scientiarum Mathematicarum Hungarica 1 (1966), 215-235"
+    relationship: background
+    note: >-
+      The friendship theorem. Its regular case, in the proof of Mathlib's
+      Archive, is the step that excludes the extremal graph in the upper
+      bound.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #552"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/552"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/552"
+    relationship: background
+    note: >-
+      The problem asks to determine R(C4, K_{1,n}) and whether
+      R(C4, K_{1,n}) ≤ n + √n - c for infinitely many n, for every c > 0.
+      Both questions are open and are not addressed here; Parsons' theorems
+      formalized here are among the known results on the problem.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean"
+    relationship: builds-on
+    note: >-
+      The definition SimpleGraph.graphRamsey is copied verbatim from this file
+      into Erdos552Parsons/Statement.lean, and Challenge.lean restates it in
+      the same source form; Comparator checks that the two are the same term.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/552.lean"
+    relationship: builds-on
+    note: >-
+      The file states the open questions of Erdős Problem 552 with
+      f(n) = SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
+      (completeBipartiteGraph (Fin 1) (Fin n)), the form used here. It does
+      not state Parsons' theorems. A formal-conjectures pull request adding
+      them as Erdos552.erdos_552.variants.parsons_upper and
+      Erdos552.erdos_552.variants.parsons_prime_power_sq, with a link to
+      this entry, is planned. Lean checks that the types of the two
+      theorems of Challenge.lean are those declarations' types, as the same
+      terms up to binder names.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Archive/Wiedijk100Theorems/FriendshipGraphs.lean"
+    relationship: builds-on
+    note: >-
+      Mathlib's Archive proof of the friendship theorem, by Aaron Anderson,
+      Jalex Stark and Kyle Miller (Apache-2.0). The Archive is not part of
+      the importable Mathlib library, so Erdos552Parsons/Friendship.lean
+      copies the lemmas leading to Friendship.false_of_three_le_degree
+      verbatim from Mathlib v4.35.0, with the original copyright header, and
+      adds a restatement for any graph with decidable adjacency.
+  - id: "https://github.com/tunaovul/erdos552-parsons-lean/tree/e6faec8999b4251e82826b6b628d734c1b966a3d"
+    relationship: other
+    note: >-
+      The same proof, built against formal-conjectures (commit 54914c8e) on
+      Lean v4.33.1. This repository is a port of it to Lean v4.35.0, the
+      module system and Mathlib alone. Proof.lean is unchanged apart from
+      module headers; the friendship excerpt is taken again from the Archive
+      at Mathlib v4.35.0, whose proofs differ from the earlier one in three
+      places.
+  - id: "https://lefttosolve.com/p/Erdos552.erdos_552.parts.ii.R1.H1"
+    relationship: independent
+    note: >-
+      A Lean proof of the case of a prime q, R(C4, K_{1,p²}) = p² + p + 1, on
+      Left to Solve (November 2026). Its upper bound is stated only at
+      n = p².
+
+status:
+  scope: >-
+    Formalizes, with f(n) = SimpleGraph.graphRamsey (SimpleGraph.cycleGraph 4)
+    (completeBipartiteGraph (Fin 1) (Fin n)), that f(n) ≤ n + ⌈√n⌉ + 1 for
+    every n ≥ 2 and that f(q²) = q² + q + 1 for every prime power q. Parsons'
+    bound and exact value at n = q² + 1, his other lemmas, and the open
+    questions of Erdős Problem 552 are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the complete proof in one blind session of about 10 minutes,
+        with 5 compile cycles: 548 lines, including a 204-line excerpt of
+        Mathlib's Archive friendship file. The session had Lean compiler
+        feedback through a Lean language-server tool and used a research
+        harness with a locked statement, kernel-checked verification and
+        standard axioms only.
+      cost:
+        wall_time: "about 10 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Blind attempt: the session received the locked statement only, in a
+        separate working copy without the literature dossier, and no proof
+        sketch.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Orchestration, the literature dossier, statement checks against
+        Parsons' paper and known small values, cleanup and documentation, and
+        the port of the proof to this Palomar layout (module system, Lean
+        v4.35.0, Mathlib-only Challenge).
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The human chose the target and approved
+    the formal statement before any proving; an AI agent wrote the proof, and
+    the Lean kernel checked it. The tools used are Lean 4 and Mathlib, Claude
+    Code, and the harness described above.
+
+fidelity:
+  divergences: >-
+    Parsons writes the upper bound as n + √(n - 1) + 2; here it is
+    n + ⌈√n⌉ + 1, the same bound for the integer f(n), since
+    ⌊√(n - 1)⌋ + 1 = ⌈√n⌉ for n ≥ 1. f(n) is defined as an infimum over N
+    (Lean's sInf, with sInf ∅ = 0); the proof shows that n + ⌈√n⌉ + 1 lies in
+    the set, and the second theorem fixes the value, so the statements have
+    their usual meaning. As in Parsons, n = 1 is excluded (f(1) = 4) and q
+    ranges over prime powers q ≥ 2.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The formal
+    statement was approved by the human maintainer before proving, after its
+    paraphrase and edge cases were shown; it uses the definition of f(n) of
+    google-deepmind/formal-conjectures and gives f(4) = 7, f(9) = 13 and
+    f(16) = 21, the values in Radziszowski's survey of small Ramsey numbers.
+
+alignment:
+  namespace: "Erdos552Parsons"
+  statements:
+    - source: "Parsons, Trans. Amer. Math. Soc. 209 (1975), Theorem 1, first clause"
+      lean: "Erdos552Parsons.parsons_upper"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every n : ℕ with 2 ≤ n: SimpleGraph.graphRamsey
+        (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin n)) ≤
+        n + ⌈Real.sqrt n⌉₊ + 1. This is the planned formal-conjectures
+        statement Erdos552.erdos_552.variants.parsons_upper.
+    - source: "Parsons, Trans. Amer. Math. Soc. 209 (1975), Theorem 2 (with S. L. Lawrence)"
+      lean: "Erdos552Parsons.parsons_prime_power_sq"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every q : ℕ with IsPrimePow q: SimpleGraph.graphRamsey
+        (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 1)
+        (Fin (q ^ 2))) = q ^ 2 + q + 1. This is the planned formal-conjectures
+        statement Erdos552.erdos_552.variants.parsons_prime_power_sq.
+
+acknowledgements: >-
+  Mathlib. Erdos552Parsons/Friendship.lean is an excerpt of Mathlib's
+  Archive/Wiedijk100Theorems/FriendshipGraphs.lean by Aaron Anderson, Jalex
+  Stark and Kyle Miller (Apache-2.0), with its copyright header. The
+  definition SimpleGraph.graphRamsey is copied from
+  google-deepmind/formal-conjectures (Apache-2.0, copyright The Formal
+  Conjectures Authors).
