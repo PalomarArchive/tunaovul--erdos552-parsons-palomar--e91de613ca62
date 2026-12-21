@@ -2,7 +2,7 @@
 
 A [Palomar](https://palomar-registry.org/) submission of a complete Lean 4 / Mathlib proof of two
 theorems of T. D. Parsons (1975) on the Ramsey number $f(n) = R(C_4, K_{1,n})$, the subject of
-[Erdős problem #552](https://www.erdosproblems.com/552): $f(n) \le n + \lceil\sqrt n\,\rceil + 1$
+[Erdős problem #552](https://www.erdosproblems.com/552): $f(n) \le n + \lceil\sqrt n\thinspace \rceil + 1$
 for every $n \ge 2$, and $f(q^2) = q^2 + q + 1$ for every prime power $q$. The second theorem is
 joint with S. L. Lawrence. The questions of problem #552, including the one with the \$100 prize,
 are open; this entry does not address them.
@@ -39,10 +39,10 @@ namespace, the two theorems are the declarations `Erdos552.erdos_552.variants.pa
 that their types are the same terms up to binder names.
 
 Parsons states the bound as $n + \sqrt{n - 1} + 2$. This is the same bound, since $f(n)$ is an
-integer and $\lfloor\sqrt{n - 1}\rfloor + 1 = \lceil\sqrt n\,\rceil$ for $n \ge 1$. It is false for
+integer and $\lfloor\sqrt{n - 1}\rfloor + 1 = \lceil\sqrt n\thinspace \rceil$ for $n \ge 1$. It is false for
 $n = 1$, since $f(1) = R(C_4, K_2) = 4$. For $q = 2, 3, 4$ the second theorem gives $f(4) = 7$,
 $f(9) = 13$ and $f(16) = 21$, the values in Radziszowski's survey of small Ramsey numbers. The
-infimum of the empty set is $0$ in Lean, but the proof shows that $n + \lceil\sqrt n\,\rceil + 1$
+infimum of the empty set is $0$ in Lean, but the proof shows that $n + \lceil\sqrt n\thinspace \rceil + 1$
 is in the set, and the second theorem fixes the value exactly, so the statements have their usual
 meaning. Parsons' value $f(q^2 + 1) = q^2 + q + 2$ is not formalized here.
 
@@ -63,7 +63,7 @@ Write $N$ for the number of vertices. A graph has no $K_{1,n}$ in its complement
 minimum degree is at least $N - n$. It has no 4-cycle exactly when two distinct vertices have at
 most one common neighbour.
 
-1. Upper bound. Let $s = \lceil\sqrt n\,\rceil$ and $N = n + s + 1$, and suppose some graph on
+1. Upper bound. Let $s = \lceil\sqrt n\thinspace \rceil$ and $N = n + s + 1$, and suppose some graph on
    $N$ vertices has no 4-cycle and minimum degree at least $s + 1$. Count the paths of length two
    by their middle vertex and by their ends. This gives
    $N(s + 1)s \le \sum_v d(v)(d(v) - 1) \le N(N - 1)$. Since $n \le s^2$, also
